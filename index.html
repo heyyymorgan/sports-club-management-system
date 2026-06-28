@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hobbies & Sports Club Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <h1 class="logo">🎯 HobbyHub</h1>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#" onclick="showSection('home')">Home</a></li>
+        <li><a href="#" onclick="showSection('hobbies')">Hobbies</a></li>
+        <li><a href="#" onclick="showSection('members')">Members</a></li>
+        <li><a href="#" onclick="showSection('profile')">Profile</a></li>
+        <li><a href="#" onclick="logout()" id="logoutBtn" style="display: none;">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Login Section -->
+    <div id="loginForm" class="section login-container">
+      <div class="login-hero">
+        <div class="hero-content">
+          <h1 class="hero-title">🎯 HOBBIES & SPORTS HUB 🎯</h1>
+          <p class="hero-subtitle">Discover, Share & Manage Your Favorite Hobbies</p>
+          <div class="sports-icons-display">
+            <span>⚽</span><span>🎮</span><span>🎨</span><span>🏃</span><span>📚</span><span>🎵</span><span>🏊</span><span>🧗</span>
+          </div>
+        </div>
+        <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=800&h=600&fit=crop" alt="Hobbies" class="hero-image">
+      </div>
+      <div class="login-box">
+        <div class="login-header">
+          <h2>Login to HobbyHub</h2>
+          <p>By Lameck Adema</p>
+        </div>
+        <form onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="username" required placeholder="Enter username">
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="password" required placeholder="Enter password">
+          </div>
+          <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+        <div class="button-group">
+          <button type="button" onclick="showRegisterForm()" class="btn btn-secondary">Create Account</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Registration Form -->
+    <div id="registerForm" class="section login-container" style="display: none;">
+      <div class="login-box">
+        <div class="login-header">
+          <h1>🏆 Register Account</h1>
+          <p>Create your account</p>
+        </div>
+        <form onsubmit="registerUser(event)">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="registerName" required placeholder="Enter your full name">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="registerEmail" required placeholder="Enter your email">
+          </div>
+          <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="registerUsername" required placeholder="Choose a username">
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="registerPassword" required placeholder="Create a password">
+          </div>
+          <div class="form-group">
+            <label>Confirm Password</label>
+            <input type="password" id="registerConfirmPassword" required placeholder="Confirm your password">
+          </div>
+          <button type="submit" class="btn btn-primary">Register</button>
+        </form>
+        <div class="button-group">
+          <button type="button" onclick="backToLogin()" class="btn btn-secondary">Back to Login</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="dashboard" style="display: none;">
+      <div class="dashboard-hero">
+        <img src="https://images.unsplash.com/photo-1517836357463-d25ddfcbf042?w=1200&h=300&fit=crop" alt="Dashboard Banner">
+        <div class="dashboard-hero-overlay">
+          <h1>🏆 Admin Dashboard - Kenya Sports Club</h1>
+        </div>
+      </div>
+      <div class="header">
+        <h2>Welcome Back!</h2>
+        <button onclick="logout()" class="btn btn-secondary">Logout</button>
+      </div>
+      
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">👥</div>
+          <h3>Total Members</h3>
+          <p class="stat-number" id="totalMembers">0</p>
+          <p class="stat-label">Registered Athletes</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⚽</div>
+          <h3>Sports Programs</h3>
+          <p class="stat-number" id="totalSports">15</p>
+          <p class="stat-label">Active Disciplines</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">✅</div>
+          <h3>Active Members</h3>
+          <p class="stat-number" id="activeMembers">0</p>
+          <p class="stat-label">Currently Active</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📊</div>
+          <h3>This Month</h3>
+          <p class="stat-number" id="newMembers">0</p>
+          <p class="stat-label">New Registrations</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button onclick="showRegistrationForm()" class="btn btn-primary">➕ Register New Member</button>
+        <button onclick="showMembersList()" class="btn btn-primary">📋 View All Members</button>
+        <button onclick="showStatistics()" class="btn btn-primary">📊 View Statistics</button>
+        <button onclick="showDatabasePanel()" class="btn btn-primary">💾 Database Management</button>
+      </div>
+
+      <!-- Registration Form -->
+      <div id="registrationForm" class="section" style="display: none;">
+        <h2>Member Registration Form</h2>
+        <form onsubmit="registerMember(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" id="memberName" required placeholder="Enter full name">
+            </div>
+            <div class="form-group">
+              <label>Email Address *</label>
+              <input type="email" id="memberEmail" required placeholder="email@example.com">
+            </div>
+            <div class="form-group">
+              <label>Phone Number *</label>
+              <input type="tel" id="memberPhone" required placeholder="07XX XXX XXX">
+            </div>
+            <div class="form-group">
+              <label>Date of Birth *</label>
+              <input type="date" id="memberDOB" required>
+            </div>
+            <div class="form-group">
+              <label>Gender *</label>
+              <select id="memberGender" required>
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>ID/Passport Number *</label>
+              <input type="text" id="memberID" required placeholder="Enter ID or Passport">
+            </div>
+            <div class="form-group">
+              <label>County *</label>
+              <input type="text" id="memberCounty" required placeholder="e.g., Nairobi">
+            </div>
+            <div class="form-group">
+              <label>Town/City *</label>
+              <input type="text" id="memberCity" required placeholder="Enter city">
+            </div>
+            <div class="form-group full-width">
+              <label>Residential Address *</label>
+              <input type="text" id="memberAddress" required placeholder="Enter complete address">
+            </div>
+            <div class="form-group">
+              <label>Select Sport *</label>
+              <select id="memberSport" required>
+                <option value="">Choose Sport</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Membership Type *</label>
+              <select id="membershipType" required>
+                <option value="">Select Type</option>
+                <option value="Individual">Individual</option>
+                <option value="Student">Student (Discounted)</option>
+                <option value="Family">Family Package</option>
+                <option value="Corporate">Corporate</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Emergency Contact Name *</label>
+              <input type="text" id="emergencyName" required placeholder="Full name">
+            </div>
+            <div class="form-group">
+              <label>Emergency Contact Phone *</label>
+              <input type="tel" id="emergencyPhone" required placeholder="07XX XXX XXX">
+            </div>
+            <div class="form-group">
+              <label>Relationship *</label>
+              <select id="emergencyRelation" required>
+                <option value="">Select Relationship</option>
+                <option value="Parent">Parent</option>
+                <option value="Spouse">Spouse</option>
+                <option value="Sibling">Sibling</option>
+                <option value="Friend">Friend</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group full-width">
+              <label>Medical Conditions (if any)</label>
+              <textarea id="medicalInfo" rows="3" placeholder="List any medical conditions, allergies, or special requirements"></textarea>
+            </div>
+          </div>
+          <div style="margin-top: 20px;">
+            <button type="submit" class="btn btn-primary">Register Member</button>
+            <button type="button" onclick="hideRegistrationForm()" class="btn btn-secondary">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Members List -->
+      <div id="membersList" class="section" style="display: none;">
+        <h2>Members Directory</h2>
+        <div class="filters">
+          <input type="text" id="searchInput" placeholder="🔍 Search by name, email, or phone..." onkeyup="filterMembers()">
+          <select id="sportFilter" onchange="filterMembers()">
+            <option value="">All Sports</option>
+          </select>
+          <select id="statusFilter" onchange="filterMembers()">
+            <option value="">All Status</option>
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+        </div>
+        <div id="membersTable"></div>
+      </div>
+
+      <!-- Statistics -->
+      <div id="statistics" class="section" style="display: none;">
+        <h2>Analytics & Statistics</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Sport Distribution</h3>
+            <div id="sportStats"></div>
+          </div>
+          <div class="stat-card">
+            <h3>Membership Types</h3>
+            <div id="membershipStats"></div>
+          </div>
+          <div class="stat-card">
+            <h3>Gender Distribution</h3>
+            <div id="genderStats"></div>
+          </div>
+          <div class="stat-card">
+            <h3>Status Overview</h3>
+            <div id="statusStats"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Database Management -->
+      <div id="databasePanel" class="section" style="display: none;">
+        <h2>💾 Database Management</h2>
+        <div class="db-controls">
+          <div class="db-section">
+            <h3>Data Backup & Restore</h3>
+            <p>Backup your data as JSON file or restore from a previous backup.</p>
+            <button onclick="exportDatabaseToJSON()" class="btn btn-primary">📥 Export Data (Backup)</button>
+            <button onclick="triggerImport()" class="btn btn-primary">📤 Import Data (Restore)</button>
+            <input type="file" id="importFile" accept=".json" style="display: none;">
+          </div>
+          
+          <div class="db-section">
+            <h3>Database Statistics</h3>
+            <div id="databaseStats"></div>
+          </div>
+          
+          <div class="db-section">
+            <h3>Audit Log</h3>
+            <button onclick="viewAuditLog()" class="btn btn-primary">📋 View Activity Log</button>
+            <div id="auditLogView" style="display: none; margin-top: 15px;"></div>
+          </div>
+          
+          <div class="db-section" style="border-top: 2px solid #e0e0e0; padding-top: 20px; margin-top: 20px;">
+            <h3 style="color: #d32f2f;">Danger Zone</h3>
+            <p>Warning: These actions cannot be undone!</p>
+            <button onclick="clearAllData()" class="btn btn-danger" style="background-color: #d32f2f; margin-top: 10px;">🗑️ Clear All Data</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- User Dashboard -->
+    <div id="userDashboard" class="dashboard" style="display: none;">
+      <div class="header">
+        <h1>🏃 Member Portal</h1>
+        <div>
+          <button onclick="showUserProfile()" class="btn btn-primary" style="margin-right: 10px;">My Profile</button>
+          <button onclick="logout()" class="btn btn-secondary">Logout</button>
+        </div>
+      </div>
+      
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">📊</div>
+          <h3>My Status</h3>
+          <p class="stat-number">Active</p>
+          <p class="stat-label">Membership Status</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⚽</div>
+          <h3>Sports</h3>
+          <p class="stat-number" id="userSportsCount">15</p>
+          <p class="stat-label">Available Programs</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">👥</div>
+          <h3>Community</h3>
+          <p class="stat-number" id="userMembersCount">0</p>
+          <p class="stat-label">Active Members</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🏆</div>
+          <h3>Activities</h3>
+          <p class="stat-number">12+</p>
+          <p class="stat-label">Monthly Events</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Quick Actions</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 30px;">
+          <button onclick="showUserProfile()" class="btn btn-primary" style="padding: 20px;">
+            <div style="font-size: 24px; margin-bottom: 10px;">👤</div>
+            <div>View My Profile</div>
+          </button>
+          <button onclick="scrollToSports()" class="btn btn-primary" style="padding: 20px;">
+            <div style="font-size: 24px; margin-bottom: 10px;">⚽</div>
+            <div>Browse Sports</div>
+          </button>
+          <button onclick="scrollToMembers()" class="btn btn-primary" style="padding: 20px;">
+            <div style="font-size: 24px; margin-bottom: 10px;">👥</div>
+            <div>Members Directory</div>
+          </button>
+          <button onclick="showSchedule()" class="btn btn-primary" style="padding: 20px;">
+            <div style="font-size: 24px; margin-bottom: 10px;">📅</div>
+            <div>Training Schedule</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="section" id="sportsSection">
+        <h2>Available Sports Programs</h2>
+        <p style="color: #666; margin-bottom: 20px;">Explore our diverse range of sporting activities and find your passion</p>
+        
+        <div style="margin-bottom: 20px;">
+          <input type="text" id="sportSearchInput" placeholder="🔍 Search sports programs..." 
+                 onkeyup="filterUserSports()" 
+                 style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 14px;">
+        </div>
+        
+        <div id="userSportsList" class="sports-grid"></div>
+      </div>
+
+      <div class="section" id="membersSection">
+        <h2>Members Directory</h2>
+        <p style="color: #666; margin-bottom: 20px;">Connect with fellow athletes and sports enthusiasts</p>
+        
+        <div style="margin-bottom: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+          <input type="text" id="memberSearchInput" placeholder="🔍 Search members..." 
+                 onkeyup="filterUserMembers()" 
+                 style="flex: 1; min-width: 250px; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 14px;">
+          <select id="memberSportFilter" onchange="filterUserMembers()" 
+                  style="padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 14px;">
+            <option value="">All Sports</option>
+          </select>
+        </div>
+        
+        <div id="userMembersList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
